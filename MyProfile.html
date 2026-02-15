@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isuru Dilshan | BSc (IT) Undergraduate · Intern @ Soft Vision Technologies</title>
+  <meta name="description" content="Isuru Dilshan — BSc (IT) undergraduate in Sri Lanka. Intern at Soft Vision Technologies (Pvt) Ltd. Building mobile apps, dashboards, and AI/IoT systems." />
+  <style>
+    :root{
+      --bg0:#070A14;
+      --bg1:#0B1026;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.04);
+      --line: rgba(255,255,255,.12);
+      --text:#EEF2FF;
+      --muted: rgba(238,242,255,.72);
+      --muted2: rgba(238,242,255,.55);
+      --accent:#7C5CFF;
+      --accent2:#33D6FF;
+      --accent3:#FF4FD8;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 22px;
+      --radius2: 18px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 18% 10%, rgba(124,92,255,.22), transparent 60%),
+        radial-gradient(900px 520px at 86% 18%, rgba(51,214,255,.16), transparent 60%),
+        radial-gradient(900px 520px at 50% 95%, rgba(255,79,216,.10), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 26px 16px 64px;
+    }
+
+    /* --- TOP NAV --- */
+    .nav{
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+      margin-bottom: 16px;
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(10,14,30,.55);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding-left: 6px;
+    }
+    .logo{
+      width: 34px; height: 34px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.18), transparent 45%),
+                  linear-gradient(135deg, rgba(124,92,255,1), rgba(51,214,255,1));
+      box-shadow: 0 10px 30px rgba(124,92,255,.22);
+      border: 1px solid rgba(255,255,255,.14);
+      position: relative;
+      overflow:hidden;
+    }
+    .logo img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .logo:after{
+      content:"";
+      position:absolute;
+      inset:-30px;
+      background: conic-gradient(from 180deg, rgba(255,255,255,.20), transparent, rgba(255,255,255,.10));
+      animation: spin 6s linear infinite;
+      opacity:.55;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .brand h1{
+      font-size: 14px;
+      margin:0;
+      letter-spacing:.25px;
+      font-weight:800;
+      line-height: 1.15;
+    }
+    .brand p{
+      margin:0;
+      font-size: 12px;
+      color: var(--muted2);
+      line-height: 1.15;
+    }
+    .nav-links{
+      display:flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .nav-links a{
+      font-size: 12.5px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .nav-links a:hover{
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,.20);
+      background: rgba(255,255,255,.06);
+    }
+
+    /* --- HERO --- */
+    .hero{
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hero:before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(600px 220px at 20% 0%, rgba(124,92,255,.22), transparent 60%),
+        radial-gradient(520px 220px at 80% 10%, rgba(51,214,255,.18), transparent 60%),
+        radial-gradient(520px 220px at 60% 90%, rgba(255,79,216,.12), transparent 55%);
+      filter: blur(12px);
+      opacity: .9;
+      z-index: 0;
+    }
+    .hero > *{ position:relative; z-index:1; }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px){
+      .hero-grid{ grid-template-columns: 1fr; }
+    }
+
+    .title{
+      margin:0;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: .2px;
+      line-height: 1.15;
+    }
+    .subtitle{
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 75ch;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(15,20,45,.50);
+      color: var(--muted);
+      font-size: 12.5px;
+      backdrop-filter: blur(10px);
+    }
+    .dot{
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 20px rgba(124,92,255,.20);
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      font-size: 13px;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.07);
+      border-color: rgba(255,255,255,.22);
+    }
+    .btn.primary{
+      border-color: rgba(124,92,255,.35);
+      background: linear-gradient(135deg, rgba(124,92,255,.26), rgba(51,214,255,.18));
+    }
+    .btn small{ color: var(--muted2); font-size: 12px; }
+
+    /* --- PROFILE CARD --- */
+    .profile{
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(10,14,30,.38);
+      padding: 14px;
+      backdrop-filter: blur(10px);
+    }
+    .profile-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .badge{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(51,214,255,.35);
+      background: rgba(51,214,255,.12);
+      color: #d7f7ff;
+      white-space: nowrap;
+    }
+    .kvs{
+      display:grid;
+      grid-template-columns: 120px 1fr;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .kvs .k{
+      color: var(--muted2);
+      padding: 10px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+    }
+    .kvs .v{
+      padding: 10px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+    }
+
+    /* --- MAIN GRID --- */
+    .main{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    @media (max-width: 900px){
+      .main{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      padding: 18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card:after{
+      content:"";
+      position:absolute;
+      right:-120px;
+      top:-140px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle at 30% 30%, rgba(124,92,255,.18), transparent 60%),
+                  radial-gradient(circle at 70% 60%, rgba(51,214,255,.12), transparent 60%);
+      filter: blur(12px);
+      opacity:.85;
+      transform: rotate(10deg);
+      pointer-events:none;
+    }
+    .card > *{ position:relative; z-index:1; }
+
+    .card h2{
+      margin:0 0 10px;
+      font-size: 16px;
+      letter-spacing: .2px;
+    }
+    .sub{
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .list{
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display:grid;
+      gap: 10px;
+    }
+    .item{
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(15,20,45,.45);
+      padding: 12px 12px;
+    }
+    .item .top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .item strong{
+      font-size: 14px;
+      letter-spacing: .15px;
+    }
+    .pill{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(124,92,255,.35);
+      background: rgba(124,92,255,.12);
+      color: #e5deff;
+      white-space: nowrap;
+    }
+    .item p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .two-col{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 700px){
+      .two-col{ grid-template-columns: 1fr; }
+    }
+    .skill{
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(15,20,45,.45);
+    }
+    .skill b{ font-size: 13px; }
+    .skill span{
+      display:block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    /* --- FOOTER --- */
+    footer{
+      margin-top: 18px;
+      text-align:center;
+      color: rgba(238,242,255,.60);
+      font-size: 12.5px;
+    }
+    code{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      color: #f2f5ff;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <nav class="nav">
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <img src="Images/MyProfile.png" alt="Profile">
+          </div>
+          <div>
+            <h1>Isuru Dilshan</h1>
+            <p>BSc (IT) Undergraduate · Intern @ Soft Vision Technologies</p>
+          </div>
+        </div>
+
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#internship">Internship</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero" id="about">
+      <div class="hero-grid">
+        <div>
+          <h1 class="title">Undergraduate IT Student & Product Builder</h1>
+          <p class="subtitle">
+            I’m <strong>Isuru Dilshan</strong>, an undergraduate student reading for a <strong>Bachelor of Science in IT</strong>
+            in <strong>Sri Lanka</strong>. I build real-world systems — from <strong>mobile apps</strong> and <strong>admin dashboards</strong>
+            to <strong>enterprise-style modules</strong> and <strong>AI/IoT prototypes</strong>.
+            I’m currently an <strong>Intern at Soft Vision Technologies (Pvt) Ltd</strong>, contributing to product UI/UX and system workflows.
+          </p>
+
+          <div class="chips">
+            <span class="chip"><span class="dot"></span> BSc (IT) Undergraduate</span>
+            <span class="chip">Intern · Soft Vision Technologies (Pvt) Ltd</span>
+            <span class="chip">Mobile Apps (Flutter / Kotlin)</span>
+            <span class="chip">Dashboards (React / TypeScript)</span>
+            <span class="chip">UI/UX</span>
+            <span class="chip">Oracle Fusion Cloud (HCM/ERP)</span>
+            <span class="chip">AI/IoT</span>
+          </div>
+
+          <div class="actions">
+            <!-- Replace these placeholders -->
+            <a class="btn primary" href="#" onclick="alert('Add your GitHub / LinkedIn links here!')">
+              ✨ Add Your Links <small>(GitHub · LinkedIn · Portfolio)</small>
+            </a>
+            <a class="btn" href="#projects">📌 View Projects</a>
+            <a class="btn" href="#internship">🏢 Internship</a>
+          </div>
+        </div>
+
+        <div class="profile">
+          <div class="profile-head">
+            <strong style="font-size:14px;">Profile Card</strong>
+            <span class="badge">For the record</span>
+          </div>
+
+          <div class="kvs">
+            <div class="k">Name</div><div class="v">Isuru Dilshan</div>
+            <div class="k">Degree</div><div class="v">BSc in Information Technology</div>
+            <div class="k">Role</div><div class="v">Intern (Software / UI)</div>
+            <div class="k">Company</div><div class="v">Soft Vision Technologies (Pvt) Ltd</div>
+            <div class="k">Location</div><div class="v">Sri Lanka</div>
+            <div class="k">Strength</div><div class="v">Building clean systems + modern UI</div>
+          </div>
+
+          <p style="margin:10px 2px 0; color:var(--muted2); font-size:12.5px;">
+            Tip: add your email, university name, GitHub and LinkedIn inside this section.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="card" id="internship">
+        <h2>Internship · Soft Vision Technologies (Pvt) Ltd</h2>
+        <p class="sub">
+          During my internship, I work on real product workflows and UI delivery — from admin panels to sales-side mobile experiences.
+        </p>
+
+        <ul class="list">
+          <li class="item">
+            <div class="top">
+              <strong>UI/UX & Dashboard Delivery</strong>
+              <span class="pill">Design → Implementation</span>
+            </div>
+            <p>
+              Designing and refining enterprise-style screens and dashboards, improving clarity, structure, and user flow.
+              Focus on modern patterns, consistency, and production readiness.
+            </p>
+          </li>
+
+          <li class="item">
+            <div class="top">
+              <strong>Sales App Workflows (Admin → Rep)</strong>
+              <span class="pill">Field Operations</span>
+            </div>
+            <p>
+              Contributing to workflows where admins assign sales regions via map-based areas, and reps perform validated check-in/check-out
+              with location tracking for performance visibility.
+            </p>
+          </li>
+
+          <li class="item">
+            <div class="top">
+              <strong>System Thinking & Documentation</strong>
+              <span class="pill">ERD · Use Cases</span>
+            </div>
+            <p>
+              Supporting system design through structured thinking (entities, processes, validations) and communicating functionality clearly.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card" id="projects">
+        <h2>Featured Projects</h2>
+        <p class="sub">
+          A snapshot of practical systems and applications I’ve worked on — combining mobile, web, and data-driven features.
+        </p>
+
+        <ul class="list">
+          <li class="item">
+            <div class="top">
+              <strong>Sales App / SalaryFlow (Field Sales + Admin)</strong>
+              <span class="pill">Mobile + Admin Panel</span>
+            </div>
+            <p>
+              Admin defines customer areas on a map and assigns reps. Reps can check-in/out only when physically at the location.
+              Tracks performance and builds trust through location validation.
+            </p>
+          </li>
+
+          <li class="item">
+            <div class="top">
+              <strong>Smart Glass Sales Management System (SGSMS)</strong>
+              <span class="pill">Enterprise Dashboard</span>
+            </div>
+            <p>
+              Modular management system with product/order/material flows and dashboards, focusing on clean structure and scalable UI patterns.
+            </p>
+          </li>
+
+          <li class="item">
+            <div class="top">
+              <strong>AI/IoT Smart Waste Segregation</strong>
+              <span class="pill">ESP32-CAM + ML</span>
+            </div>
+            <p>
+              Practical AI/IoT prototype using edge hardware with lightweight ML concepts, feeding an IoT dashboard for monitoring.
+            </p>
+          </li>
+
+          <li class="item">
+            <div class="top">
+              <strong>BookNest (E-book Marketplace)</strong>
+              <span class="pill">Supabase + Flutter</span>
+            </div>
+            <p>
+              Marketplace-style mobile app with authentication, categories, and favorites — built with real backend integration.
+            </p>
+          </li>
+
+          <li class="item">
+            <div class="top">
+              <strong>ERP-style UI Modules</strong>
+              <span class="pill">UX + Systems</span>
+            </div>
+            <p>
+              Enterprise UI modules such as Jobs, Attendance, Departments, Shifts, Leave, Incidents, Assets, and Insights
+              designed with modern UI/UX principles and consistency.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card" id="skills">
+        <h2>Skills & Tools</h2>
+        <p class="sub">
+          I focus on building usable, clean products — blending engineering logic with design quality.
+        </p>
+
+        <div class="two-col">
+          <div class="skill">
+            <b>Frontend & UI</b>
+            <span>React, TypeScript, responsive layouts, dashboards, component systems, modern UX patterns.</span>
+          </div>
+
+          <div class="skill">
+            <b>Mobile Development</b>
+            <span>Flutter / Kotlin, app workflows, validation logic, state management, local DB (SQLite).</span>
+          </div>
+
+          <div class="skill">
+            <b>Backend & Data</b>
+            <span>API thinking, schema design, ERDs/use cases/flowcharts, authentication and role-based access.</span>
+          </div>
+
+          <div class="skill">
+            <b>Enterprise / ERP</b>
+            <span>Oracle Fusion Cloud (HCM/ERP) workflows, configuration-driven tasks, process alignment mindset.</span>
+          </div>
+
+          <div class="skill">
+            <b>AI/IoT</b>
+            <span>ESP32-CAM concepts, lightweight CNN ideas, IoT dashboards, real-time monitoring approach.</span>
+          </div>
+
+          <div class="skill">
+            <b>Everyday Tools</b>
+            <span><code>VS Code</code> <code>Git</code> <code>Figma</code> <code>Supabase</code> <code>SQL</code></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="contact">
+        <h2>Contact (Fill Your Details)</h2>
+        <p class="sub">
+          Replace the placeholders below with your real details.
+        </p>
+
+        <ul class="list">
+          <li class="item">
+            <div class="top">
+              <strong>Email</strong>
+              <span class="pill">yourname@email.com</span>
+            </div>
+            <p>Tip: You can make the email clickable like <code>mailto:yourname@email.com</code>.</p>
+          </li>
+          <li class="item">
+            <div class="top">
+              <strong>GitHub</strong>
+              <span class="pill">github.com/yourusername</span>
+            </div>
+            <p>Add your projects and pinned repositories to strengthen your profile.</p>
+          </li>
+          <li class="item">
+            <div class="top">
+              <strong>LinkedIn</strong>
+              <span class="pill">linkedin.com/in/yourprofile</span>
+            </div>
+            <p>Keep your headline aligned: “BSc IT Undergraduate · Intern @ Soft Vision Technologies”.</p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Isuru Dilshan · Single-file HTML page · Styled for a modern portfolio feel.<br />
+      Built in Sri Lanka · Intern @ Soft Vision Technologies (Pvt) Ltd
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
